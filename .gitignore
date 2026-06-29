@@ -5,3 +5,8 @@
 .build/
 *.o
 *.swiftmodule
+
+# Сборки книги (артефакты)
+*.fb2
+*.epub
+*.docx
