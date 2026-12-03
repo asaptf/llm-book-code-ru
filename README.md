@@ -27,7 +27,8 @@ ML-библиотек**: видно каждое умножение. Цель �
 
 ## 🚀 Как запускать
 
-Компилятор Swift есть на любом Mac «из коробки» (а также доступен для Linux).
+Компилятор Swift ставится на Mac вместе с инструментами разработчика
+(`xcode-select --install`), есть он и для Linux.
 Каждый файл — самостоятельная программа:
 
 ```bash
@@ -43,7 +44,8 @@ swift ch03_tokenize.swift
 
 В папке [`python/`](python/) лежат те же примеры на чистом Python 3, без сторонних
 библиотек. Вывод у них совпадает со Swift-версиями символ в символ, так что текст
-книги подходит к обоим вариантам.
+книги подходит к обоим вариантам. Исключение — `ch18_gpu`: он измеряет скорость
+вашей машины, и числа у двух версий будут разными.
 
 ```bash
 python3 python/ch03_tokenize.py
@@ -53,27 +55,37 @@ python3 python/ch03_tokenize.py
 
 ## 📂 Содержание
 
-| Файл | Глава | О чём пример |
-|---|---|---|
-| [`ch03_tokenize.swift`](ch03_tokenize.swift) | 3 | Токенизация с нуля: текст ↔ список номеров |
-| [`ch04_similarity.swift`](ch04_similarity.swift) | 4 | Косинусное сходство эмбеддингов |
-| [`ch05_softmax_loss.swift`](ch05_softmax_loss.swift) | 5 | Softmax, кросс-энтропия и перплексия |
-| [`ch06_forward.swift`](ch06_forward.swift) | 6 | Forward pass крошечной нейросети |
-| [`ch07_gradient_descent.swift`](ch07_gradient_descent.swift) | 7 | Градиентный спуск вживую |
-| [`ch08_attention.swift`](ch08_attention.swift) | 8 | Самовнимание с причинной маской |
-| [`ch09_ffn.swift`](ch09_ffn.swift) | 9 | Feed-forward сеть (FFN) трансформера |
-| [`ch10_positional.swift`](ch10_positional.swift) | 10 | Синусоидальное позиционное кодирование |
-| [`ch11_block.swift`](ch11_block.swift) | 11 | Полный блок трансформера (pre-LN + residual) |
-| [`ch12_training_pairs.swift`](ch12_training_pairs.swift) | 12 | Предобучение: текст сам себе разметка |
-| [`ch13_chat_template.swift`](ch13_chat_template.swift) | 13 | Шаблон диалога (chat template) |
-| [`ch14_scaling.swift`](ch14_scaling.swift) | 14 | Законы масштабирования и правило Chinchilla |
-| [`ch15_corpus_demo.swift`](ch15_corpus_demo.swift) | 15 | Данные и токенизатор mini-GPT |
-| [`ch16_paramcount.swift`](ch16_paramcount.swift) | 16 | Подсчёт параметров мини-GPT |
-| [`ch17_generate.swift`](ch17_generate.swift) | 17 | Авторегрессионная генерация |
-| [`ch18_sampling.swift`](ch18_sampling.swift) | 18 | Сэмплирование: температура, top-k, top-p |
-| [`ch19_fewshot.swift`](ch19_fewshot.swift) | 19 | Сборка few-shot промпта |
-| [`ch20_bm25.swift`](ch20_bm25.swift) | 20 | Поиск BM25 — ядро RAG |
-| [`ch22_quantization.swift`](ch22_quantization.swift) | 22 | Квантизация: память весов при разной точности |
+Номера файлов остались от первого издания, чтобы не ломать старые ссылки. Во втором
+издании главы после 17-й сдвинулись, поэтому в таблице два столбца с номерами.
+
+| Файл | Глава (2-е изд.) | Глава (1-е изд.) | О чём пример |
+|---|---|---|---|
+| [`ch03_tokenize.swift`](ch03_tokenize.swift) | 3 | 3 | Токенизация с нуля: текст ↔ список номеров |
+| [`ch04_similarity.swift`](ch04_similarity.swift) | 4 | 4 | Косинусное сходство эмбеддингов |
+| [`ch05_softmax_loss.swift`](ch05_softmax_loss.swift) | 5 | 5 | Softmax, кросс-энтропия и перплексия |
+| [`ch06_forward.swift`](ch06_forward.swift) | 6 | 6 | Forward pass крошечной нейросети |
+| [`ch07_gradient_descent.swift`](ch07_gradient_descent.swift) | 7 | 7 | Градиентный спуск вживую |
+| [`ch08_attention.swift`](ch08_attention.swift) | 8 | 8 | Самовнимание с причинной маской |
+| [`ch09_ffn.swift`](ch09_ffn.swift) | 9 | 9 | Feed-forward сеть (FFN) трансформера |
+| [`ch10_positional.swift`](ch10_positional.swift) | 10 | 10 | Синусоидальное позиционное кодирование |
+| [`ch11_block.swift`](ch11_block.swift) | 11 | 11 | Полный блок трансформера (pre-LN + residual) |
+| [`ch12_training_pairs.swift`](ch12_training_pairs.swift) | 12 | 12 | Предобучение: текст сам себе разметка |
+| [`ch13_chat_template.swift`](ch13_chat_template.swift) | 13 | 13 | Шаблон диалога (chat template) |
+| [`ch14_scaling.swift`](ch14_scaling.swift) | 14 | 14 | Законы масштабирования и правило Chinchilla |
+| [`ch15_corpus_demo.swift`](ch15_corpus_demo.swift) | 15 | 15 | Данные и токенизатор mini-GPT |
+| [`ch16_paramcount.swift`](ch16_paramcount.swift) | 16 | 16 | Подсчёт параметров мини-GPT |
+| [`ch17_generate.swift`](ch17_generate.swift) | 17 | 17 | Авторегрессионная генерация |
+| [`ch18_gpu.swift`](ch18_gpu.swift) | 18 | — | Умножение матриц на CPU и GPU, пропускная способность памяти |
+| [`ch19_deepseek.swift`](ch19_deepseek.swift) | 19 | — | Параметры, память и KV-кэш DeepSeek-V3 по её конфигурации |
+| [`ch18_sampling.swift`](ch18_sampling.swift) | 20 | 18 | Сэмплирование: температура, top-k, top-p |
+| [`ch20_watermark.swift`](ch20_watermark.swift) | 20 | — | Водяной знак в выборе токенов и его детектор |
+| [`ch19_fewshot.swift`](ch19_fewshot.swift) | 21 | 19 | Сборка few-shot промпта |
+| [`ch22_voting.swift`](ch22_voting.swift) | 22 | — | Голосование ответов и предел обучения на наградах |
+| [`ch23_bm25.swift`](ch23_bm25.swift) | 23 | — | Поиск BM25: находит по словам и не находит по смыслу |
+| [`ch24_agent.swift`](ch24_agent.swift) | 24 | — | Маленький агент: заглушка модели, два инструмента, предохранители |
+| [`ch26_hybrid.swift`](ch26_hybrid.swift) | 26 | — | Цена длинного контекста: KV-кэш против гибридных моделей |
+| [`ch20_bm25.swift`](ch20_bm25.swift) | — | 20 | Поиск BM25 — ядро RAG |
+| [`ch22_quantization.swift`](ch22_quantization.swift) | — | 22 | Квантизация: память весов при разной точности |
 
 ---
 

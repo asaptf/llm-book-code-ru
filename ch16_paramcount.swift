@@ -14,7 +14,7 @@ let nEmbd = 128
 let nHead = 4
 let nLayer = 4
 let blockSize = 64
-let vocabSize = 65          // примерно столько уникальных символов в образце Шекспира
+let vocabSize = 60          // столько разных символов во встроенном отрывке Шекспира
 let mlpHidden = 4 * nEmbd   // классическое ×4 расширение FFN
 
 // Линейный слой: inDim*outDim весов + (опционально) outDim смещений.
